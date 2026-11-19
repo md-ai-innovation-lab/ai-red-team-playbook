@@ -56,15 +56,126 @@ This repository is maintained internally by the AI Innovation Lab.
 
 ## Repository layout
 
-| Path | Contents |
-| ---- | -------- |
-| `mkdocs.yml` | Site config and the navigation, which sets page order and grouping |
-| `docs/` | One Markdown file per page, grouped by section |
-| `docs/includes/` | Snippets reused across pages (disclaimer, severity levels, vulnerability classes) |
-| `docs/templates/` | Downloadable templates (Appendix B) |
-| `docs/whats-changed.md` | Reader-facing list of changes to the guidance |
-| `scripts/split_gdoc.py` | One-time tool that split the original Google Doc into pages |
-| `.github/` | Issue and PR templates, CODEOWNERS, and CI workflows |
+Page order on the site comes from `nav` in `mkdocs.yml`, not from this tree. Update the tree
+when you add, move, or remove a file.
+
+```text
+ai-red-team-playbook/
+├── mkdocs.yml                          # site config; nav sets page order and grouping
+├── README.md                           # this file
+├── CITATION.cff                        # how to cite the playbook
+├── LICENSE                             # code: MIT
+├── LICENSE-CONTENT                     # text: CC BY 4.0 (pending counsel review)
+├── requirements.txt                    # pinned MkDocs Material and extensions
+├── .markdownlint-cli2.yaml             # Markdown lint rules
+├── .gitignore
+│
+├── .github/
+│   ├── CODEOWNERS                      # per-section reviewers
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── report-an-error.yml
+│   │   └── suggest-a-probe.yml
+│   └── workflows/
+│       ├── build.yml                   # mkdocs build --strict + markdownlint
+│       ├── linkcheck.yml               # lychee on PRs and weekly
+│       └── deploy.yml                  # publish to GitHub Pages on push to main
+│
+├── scripts/
+│   └── split_gdoc.py                   # one-time Google Doc export -> pages splitter
+│
+└── docs/
+    ├── index.md                        # Executive Summary (home page)
+    ├── introduction.md
+    ├── getting-started.md              # the three "day one" steps
+    │
+    ├── background/
+    │   ├── what-is-ai-red-teaming.md
+    │   ├── what-red-teaming-looks-for.md
+    │   ├── applies-to-government.md
+    │   └── case-study-national-chatbot.md
+    │
+    ├── maryland/
+    │   ├── executive-order-alignment.md
+    │   ├── categorizing-applications.md
+    │   ├── vulnerability-classes.md
+    │   ├── applying-to-government-systems.md
+    │   └── sample-prompts.md
+    │
+    ├── methodology/
+    │   ├── threat-modelling.md
+    │   ├── safeguards.md
+    │   ├── synthetic-data.md
+    │   ├── tools-and-software.md
+    │   ├── single-and-multi-turn-attacks.md
+    │   ├── repeating-attacks.md
+    │   └── role-of-automation.md
+    │
+    ├── reporting/
+    │   ├── documenting-findings.md
+    │   ├── sensitive-data-in-reports.md
+    │   ├── report-components.md
+    │   ├── severity-assessment.md      # assessment + evaluation table
+    │   ├── before-deployment.md
+    │   └── remediation.md
+    │
+    ├── monitoring/                     # nav group: "Continuous Monitoring"
+    │   ├── index.md
+    │   ├── why-ongoing-vigilance.md
+    │   ├── pre-vs-post-deployment.md
+    │   ├── depth-of-post-deployment-testing.md
+    │   └── user-patterns-and-feedback.md
+    │
+    ├── incident-response/              # nav group: "Continuous Monitoring"
+    │   ├── index.md
+    │   ├── what-triggers-escalation.md
+    │   ├── escalation-protocol.md
+    │   ├── confirming-the-fix.md
+    │   ├── public-disclosure.md        # draft
+    │   ├── vendor-communications.md    # draft
+    │   ├── cross-agency-coordination.md # draft
+    │   └── documentation-and-audit.md  # draft
+    │
+    ├── decommissioning/                # nav group: "Continuous Monitoring"
+    │   ├── index.md                    # why/when to decommission
+    │   ├── components.md
+    │   └── verifying-shutdown.md
+    │
+    ├── conclusion.md
+    ├── glossary.md
+    ├── whats-changed.md                # reader-facing list of guidance changes
+    │
+    ├── appendix/
+    │   ├── index.md
+    │   ├── a-sample-prompt-cards.md
+    │   ├── a-red-teaming-diagram.md
+    │   ├── a-threat-model-example.md
+    │   ├── a-prompt-tracking-example.md
+    │   ├── a-remediation-steps.md
+    │   ├── a-emergency-levels.md
+    │   ├── a-escalation-matrix.md
+    │   ├── a-decommissioning-checklist.md
+    │   ├── a-decommissioning-report.md
+    │   ├── b-templates.md              # links to the downloadable templates
+    │   └── impact-scoring-cvss.md      # draft
+    │
+    ├── templates/                      # Appendix B downloads
+    │   ├── tools-techniques-log.csv
+    │   └── prompt-tracking.csv
+    │
+    ├── includes/                       # snippets reused across pages (not pages)
+    │   ├── disclaimer-not-policy.md
+    │   ├── severity-levels.md
+    │   └── vulnerability-class-list.md
+    │
+    ├── assets/
+    │   ├── images/
+    │   │   └── sample-prompt-cards/
+    │   └── stylesheets/
+    │       └── extra.css
+    │
+    └── overrides/                      # theme overrides (empty for now)
+```
 
 ## License
 
