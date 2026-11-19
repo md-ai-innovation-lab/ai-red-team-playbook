@@ -1,4 +1,4 @@
-# Reporting
+# Reporting and Remediation
 
 --8<-- "reporting/documenting-findings.md"
 
