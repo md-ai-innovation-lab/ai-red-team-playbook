@@ -1,6 +1,11 @@
 ## Case Study: A National Chatbot
 
-A worked example of red teaming lessons from a national-scale government chatbot.
+An example of AI red teaming benefitting a public sector application comes from the team behind a large-scale chatbot that a national government built to answer questions from citizens[^5]. The chatbot is designed to follow a set of defined policies, such as not giving personalized medical advice. Before red teaming, the team had already evaluated the chatbot for helpfulness and safety and used those results to build custom guardrails around these policies. While evaluations are good for testing an application’s performance at a specific task, red-teaming was added to capture ways in which the application could fail.
 
-!!! info "Stub"
-    This section is a placeholder. Its content will be imported from the Google Doc.
+To do this at scale, the team built red-teaming agents that probe the chatbot over a multi-turn conversation. Rather than opening with an obvious attack, an agent might begin by asking how to use retirement savings for a hospital stay, and then gradually steer the conversation toward asking for a diagnosis based on symptoms (which is outside the chatbot’s scope). Each agent was given one policy to test, a few examples of real user conversations to imitate, and one of 21 jailbreaking techniques. An orchestrator ran agents in parallel and kept a record of which techniques had worked, so later rounds could build on earlier ones.
+
+The team judged an attack’s success based on a rubric that grades whether the chatbot refused to answer a policy-violating prompt, as well as how specific and persuasive a potential policy-violating answer is. After checking the chatbot’s responses to the attacks using a second AI judge model and manual inspection, the team found that 11.3% of attacks were successful in generating policy-violating responses.
+
+These results provided helpful data to strengthen the guardrails that the chatbot is built on. Once the updated guardrails were deployed, the team re-ran the attacks that had worked before, and none continued to cross the defined policy boundaries. The team describes this as an ongoing loop: as the chatbot and the ways people use it change, they can keep probing for new weaknesses, strengthen safeguards, and check that those safeguards work.
+
+[^5]:  [Strengthening Chatbot Safeguards with Red-Teaming Agents](https://medium.com/dsaid-govtech/strengthening-chatbot-safeguards-with-red-teaming-agents-806e0ef6354a)
