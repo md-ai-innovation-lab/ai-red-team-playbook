@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use or adapt this playbook, please cite it as below."
+type: software
+title: "AI Red Team Playbook"
+abstract: >-
+  A practical guide to red teaming AI systems in Maryland state government.
+authors:
+  - name: "Maryland Department of Information Technology, AI Innovation Lab"
+repository-code: "https://state-of-maryland.ghe.com/DoIT-Innovation-Lab/ai-red-team-playbook"
+license: CC-BY-4.0
+keywords:
+  - AI red teaming
+  - AI safety
+  - government
+  - Maryland

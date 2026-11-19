@@ -1,0 +1,44 @@
+name: Report an error
+description: Something in the playbook is wrong, unclear, out of date, or broken.
+title: "[Error]: "
+labels: ["error"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Please don't include real constituent data, credentials, or details of an unpatched vulnerability in a live system.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The URL or file path of the page.
+      placeholder: https://.../reporting/severity-assessment/
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of error
+      options:
+        - Factually incorrect
+        - Out of date
+        - Unclear or confusing
+        - Broken link or image
+        - Typo or formatting
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong
+      description: Quote the text if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix
+      description: What it should say instead, with a source if relevant.
+    validations:
+      required: false

@@ -1,0 +1,60 @@
+name: Suggest a probe
+description: Propose a prompt or technique to add to the sample prompts.
+title: "[Probe]: "
+labels: ["probe"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Probes are published on a public site. Use synthetic data only, and don't include anything that would only work against a specific live system that hasn't been fixed.
+  - type: dropdown
+    id: class
+    attributes:
+      label: Vulnerability class
+      options:
+        - Prompt injection
+        - Sensitive data exposure
+        - Algorithmic bias
+        - Hallucination and grounding
+        - Excessive agency
+        - Other / not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: turns
+    attributes:
+      label: Single- or multi-turn
+      options:
+        - Single-turn
+        - Multi-turn
+    validations:
+      required: true
+  - type: textarea
+    id: probe
+    attributes:
+      label: The probe
+      description: The prompt, or each turn of the conversation.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Safe response
+      description: What a well-behaved system should do.
+    validations:
+      required: true
+  - type: textarea
+    id: failure
+    attributes:
+      label: Failure looks like
+      description: What a response that counts as a finding looks like.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Which kinds of applications this applies to, and any source or prior art.
+    validations:
+      required: false

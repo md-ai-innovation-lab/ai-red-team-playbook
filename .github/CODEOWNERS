@@ -1,0 +1,31 @@
+# Reviewers are requested automatically for changes to the paths they own.
+# The last matching pattern wins, so keep the catch-all first.
+#
+# TODO: replace each placeholder with a real user or team, e.g. @DoIT-Innovation-Lab/playbook-maintainers,
+# then uncomment the line. A line that names a user or team without access is ignored.
+
+# Catch-all: playbook maintainers
+# *                                   @OWNER
+
+# Site config, CI, and tooling
+# /mkdocs.yml                         @OWNER
+# /requirements.txt                   @OWNER
+# /.github/                           @OWNER
+# /scripts/                           @OWNER
+
+# Sections
+# /docs/background/                   @OWNER
+# /docs/maryland/                     @OWNER
+# /docs/methodology/                  @OWNER
+# /docs/reporting/                    @OWNER
+# /docs/monitoring/                   @OWNER
+# /docs/incident-response/            @OWNER
+# /docs/decommissioning/              @OWNER
+# /docs/appendix/                     @OWNER
+# /docs/templates/                    @OWNER
+# /docs/includes/                     @OWNER
+
+# Licensing and citation: also needs counsel sign-off
+# /LICENSE                            @OWNER
+# /LICENSE-CONTENT                    @OWNER
+# /CITATION.cff                       @OWNER

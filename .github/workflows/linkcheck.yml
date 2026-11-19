@@ -1,0 +1,37 @@
+name: Link check
+
+on:
+  pull_request:
+  schedule:
+    - cron: "0 13 * * 1"   # Mondays 13:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  lychee:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        id: lychee
+        with:
+          args: >-
+            --no-progress
+            --cache --max-cache-age 1d
+            --exclude-path site
+            --exclude-path .venv
+            --exclude "^http://127\.0\.0\.1"
+            "**/*.md"
+          fail: ${{ github.event_name == 'pull_request' }}
+
+      # On the weekly run, open an issue instead of failing silently.
+      - name: Open issue for broken links
+        if: github.event_name != 'pull_request' && steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: Broken links found by weekly link check
+          content-filepath: ./lychee/out.md
+          labels: links

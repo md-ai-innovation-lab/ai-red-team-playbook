@@ -1,0 +1,17 @@
+# Markdown lint rules for the playbook. Run: npx markdownlint-cli2 "**/*.md"
+config:
+  default: true
+  MD013: false            # line length: prose wraps freely
+  MD033: false            # inline HTML: needed for md_in_html and comments
+  MD041: false            # first line heading: pages may start with front matter or a snippet
+  MD046: false            # code block style: admonition bodies are indented, not code
+  MD007:
+    indent: 4             # MkDocs (Python-Markdown) needs 4-space list nesting
+  MD024:
+    siblings_only: true
+  MD060: false            # table column style: don't force padded tables
+ignores:
+  - ".venv/**"
+  - "site/**"
+  - "node_modules/**"
+  - ".github/**"
