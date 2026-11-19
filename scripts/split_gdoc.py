@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Split a Google Doc Markdown export into the playbook's pages.
+"""Split a Google Doc Markdown export into the playbook's subsection files.
 
 One-time migration tool. In Google Docs, use File > Download > Markdown (.md), then:
 
@@ -8,18 +8,21 @@ One-time migration tool. In Google Docs, use File > Download > Markdown (.md), t
 
 How it works:
 
-* Each page under docs/ is matched to a heading in the export by its title (the page's
-  first "# " line). Matching ignores case, punctuation, and a leading "A." style label.
-  Where the doc's heading differs from the page title, pass --map with a JSON file of
-  {"Heading text in the doc": "docs/path/to/page.md"}.
-* A matched heading and everything under it, up to the next matched heading, becomes
-  that page. Headings are shifted so the page's heading is "#".
-* Footnotes ([^id]: ...) and reference links/images ([id]: ...) are moved to the pages
-  that use them. Embedded base64 images are saved under docs/assets/images/<page>/.
-* Only pages that are still stubs are overwritten, unless you pass --force. A page's
-  front matter (e.g. "status: draft") and Draft box are kept.
+* Each subsection file under docs/ is matched to a heading in the export by its title
+  (the file's first heading). Matching ignores case, punctuation, and a leading "A."
+  style label. Where the doc's heading differs from the title, pass --map with a JSON
+  file of {"Heading text in the doc": "docs/path/to/file.md"}.
+* A matched heading and everything under it, up to the next matched heading, goes into
+  that file. Headings are shifted to sit under the file's title level (## or ###).
+* Section pages (the files in mkdocs.yml nav that only pull subsections in with --8<--)
+  are never written. Their headings just end the previous subsection; any text under
+  them is reported so you can place it by hand.
+* Footnotes ([^id]: ...) and reference links/images ([id]: ...) are moved to the files
+  that use them. Embedded base64 images are saved under docs/assets/images/<file>/.
+* Only files that are still stubs are overwritten, unless you pass --force. A file's
+  Draft box is kept.
 
-Anything before the first matched heading, and any page with no matching heading, is
+Anything before the first matched heading, and any file with no matching heading, is
 reported so you can place it by hand.
 """
 
@@ -41,6 +44,7 @@ DRAFT_BOX = '!!! warning "Draft"'
 # Lines kept right after the title when a page is filled in.
 KEEP_AFTER_TITLE = {"index.md": ['--8<-- "disclaimer-not-policy.md"']}
 
+INCLUDE = re.compile(r'^--8<--\s+"([^"]+)"')
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 FENCE = re.compile(r"^\s*(```|~~~)")
 REF_DEF = re.compile(r"^\[(\^?[^\]]+)\]:\s?(.*)$")
@@ -50,6 +54,7 @@ DATA_URI = re.compile(r"^<?data:image/(\w+);base64,([A-Za-z0-9+/=\s]+)>?$")
 
 
 def normalize(text: str) -> str:
+    text = re.sub(r"\s*\{[^}]*\}\s*$", "", text)          # attr_list, e.g. { .group-heading }
     text = re.sub(r"\\(.)", r"\1", text)                  # Google Docs escapes
     text = re.sub(r"[*_`]", "", text)                     # emphasis
     text = re.sub(r"^(appendix\s+)?[a-z]\.\s+", "", text, flags=re.I)  # "A. ..." labels
@@ -64,6 +69,8 @@ class Page:
     front_matter: str = ""
     is_stub: bool = True
     is_draft: bool = False
+    title_level: int = 1
+    is_section: bool = False
     level: int = 0
     lines: list[str] = field(default_factory=list)
 
@@ -80,15 +87,19 @@ def load_pages() -> list[Page]:
             end = text.find("\n---\n", 4)
             if end != -1:
                 front, body = text[: end + 5], text[end + 5 :]
-        title = next((m.group(2) for m in map(HEADING.match, body.splitlines())
-                      if m and len(m.group(1)) == 1), None)
-        if title is None:
+        headings = [m for m in map(HEADING.match, body.splitlines()) if m]
+        if not headings:
             continue
+        title, title_level = headings[0].group(2), len(headings[0].group(1))
+        # A section page pulls in subsection files that live under docs/ (not includes/).
+        is_section = any((m := INCLUDE.match(l)) and (DOCS / m.group(1)).is_file()
+                         for l in body.splitlines())
         is_draft = "status: draft" in front or DRAFT_BOX in body
         # A draft placeholder has a Draft box instead of a Stub box, and no sections yet.
-        placeholder = (is_draft and not re.search(r"^##", body, re.M)
+        placeholder = (is_draft and len(headings) == 1
                        and sum(1 for l in body.splitlines() if l.strip()) <= 4)
-        pages.append(Page(path, title, front, STUB_MARKER in body or placeholder, is_draft))
+        pages.append(Page(path, title, front, STUB_MARKER in body or placeholder, is_draft,
+                          title_level, is_section))
     return pages
 
 
@@ -157,13 +168,14 @@ def main() -> int:
         page = by_key.get(normalize(m.group(2))) if m else None
         if page is not None and not page.lines:
             current, current.level = page, len(m.group(1))
-            current.lines.append(f"# {page.title}")
+            current.lines.append(f"{'#' * page.title_level} {page.title}")
             continue
         if current is None:
             unassigned.append(line)
             continue
         if m:
-            depth = min(6, max(2, len(m.group(1)) - current.level + 1))
+            base = current.title_level
+            depth = min(6, max(base + 1, len(m.group(1)) - current.level + base))
             line = f"{'#' * depth} {m.group(2)}"
         current.lines.append(line)
 
@@ -171,6 +183,12 @@ def main() -> int:
     filled = [p for p in pages if p.lines]
     for page in filled:
         rel = page.path.relative_to(REPO).as_posix()
+        if page.is_section:
+            extra = [l for l in page.lines[1:] if l.strip()]
+            if extra:
+                print(f"place  {rel}: {len(extra)} lines under \"{page.title}\" before its first "
+                      f"subsection were not placed. First: {extra[0][:80]}")
+            continue
         if not page.is_stub and not args.force:
             print(f"skip   {rel} (not a stub; use --force)")
             continue
@@ -196,7 +214,7 @@ def main() -> int:
         if write:
             page.path.write_text(text, encoding="utf-8", newline="\n")
 
-    missing = [p for p in pages if not p.lines]
+    missing = [p for p in pages if not p.lines and not p.is_section]
     if missing:
         print("\nNo heading in the doc matched these pages (use --map):")
         for p in missing:

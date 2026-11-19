@@ -8,20 +8,36 @@ copyright: >-
   Text licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>;
   code under the MIT License.
 
-# Snippets and theme overrides live under docs/ but are not pages.
+# Only the section pages in `nav` are built as pages. Each subsection is its own file,
+# pulled into its section page with --8<--, so those files are excluded here.
+# Snippets and theme overrides also live under docs/ but are not pages.
 # MkDocs drops /templates/ by default; the `!` keeps the downloadable CSVs.
 exclude_docs: |
   includes/
   overrides/
   !/templates/
+  /introduction.md
+  /getting-started.md
+  /background/*.md
+  !/background/index.md
+  /maryland/*.md
+  !/maryland/index.md
+  /methodology/*.md
+  !/methodology/index.md
+  /reporting/*.md
+  !/reporting/index.md
+  /monitoring/
+  /incident-response/
+  /decommissioning/
+  /appendix/*.md
+  !/appendix/index.md
 
 theme:
   name: material
   custom_dir: docs/overrides
   language: en
   features:
-    - navigation.sections
-    - navigation.indexes
+    - toc.integrate          # page headings appear in the left sidebar
     - navigation.top
     - navigation.footer
     - search.highlight
@@ -40,10 +56,6 @@ theme:
         icon: material/brightness-4
         name: Switch to light mode
 
-extra:
-  status:
-    draft: Draft, not yet reviewed
-
 extra_css:
   - assets/stylesheets/extra.css
 
@@ -60,10 +72,11 @@ markdown_extensions:
   - tables
   - toc:
       permalink: true
+      toc_depth: 3           # sidebar shows ## and ### headings
   - pymdownx.details
   - pymdownx.superfences
   - pymdownx.snippets:
-      base_path: [docs/includes]
+      base_path: [docs, docs/includes]
       check_paths: true
 
 validation:
@@ -76,71 +89,17 @@ validation:
     absolute_links: warn
     unrecognized_links: warn
 
-# Source of truth for page order and grouping.
+# Page order. Each entry is one scrolling page; the order of subsections within a page is
+# set by the --8<-- lines in that page's file.
 nav:
   - Executive Summary: index.md
-  - Introduction: introduction.md
-  - Getting Started: getting-started.md
-  - Background:
-      - background/what-is-ai-red-teaming.md
-      - background/what-red-teaming-looks-for.md
-      - background/applies-to-government.md
-      - background/case-study-national-chatbot.md
-  - Maryland:
-      - maryland/executive-order-alignment.md
-      - maryland/categorizing-applications.md
-      - maryland/vulnerability-classes.md
-      - maryland/applying-to-government-systems.md
-      - maryland/sample-prompts.md
-  - Methodology:
-      - methodology/threat-modelling.md
-      - methodology/safeguards.md
-      - methodology/synthetic-data.md
-      - methodology/tools-and-software.md
-      - methodology/single-and-multi-turn-attacks.md
-      - methodology/repeating-attacks.md
-      - methodology/role-of-automation.md
-  - Reporting:
-      - reporting/documenting-findings.md
-      - reporting/sensitive-data-in-reports.md
-      - reporting/report-components.md
-      - reporting/severity-assessment.md
-      - reporting/before-deployment.md
-      - reporting/remediation.md
-  - Continuous Monitoring:
-      - Monitoring:
-          - monitoring/index.md
-          - monitoring/why-ongoing-vigilance.md
-          - monitoring/pre-vs-post-deployment.md
-          - monitoring/depth-of-post-deployment-testing.md
-          - monitoring/user-patterns-and-feedback.md
-      - Incident Response:
-          - incident-response/index.md
-          - incident-response/what-triggers-escalation.md
-          - incident-response/escalation-protocol.md
-          - incident-response/confirming-the-fix.md
-          - incident-response/public-disclosure.md
-          - incident-response/vendor-communications.md
-          - incident-response/cross-agency-coordination.md
-          - incident-response/documentation-and-audit.md
-      - Decommissioning:
-          - decommissioning/index.md
-          - decommissioning/components.md
-          - decommissioning/verifying-shutdown.md
+  - Introduction and Getting Started: introduction-and-getting-started.md
+  - Background: background/index.md
+  - How Red Teaming Applies to Maryland: maryland/index.md
+  - Methodology: methodology/index.md
+  - Reporting: reporting/index.md
+  - Continuous Monitoring: continuous-monitoring/index.md
   - Conclusion: conclusion.md
   - Glossary: glossary.md
   - What's Changed: whats-changed.md
-  - Appendices:
-      - appendix/index.md
-      - Appendix A:
-          - appendix/a-sample-prompt-cards.md
-          - appendix/a-red-teaming-diagram.md
-          - appendix/a-threat-model-example.md
-          - appendix/a-prompt-tracking-example.md
-          - appendix/a-remediation-steps.md
-          - appendix/a-emergency-levels.md
-          - appendix/a-escalation-matrix.md
-          - appendix/a-decommissioning-checklist.md
-          - appendix/a-decommissioning-report.md
-      - Appendix B: appendix/b-templates.md
-      - appendix/impact-scoring-cvss.md
+  - Appendices: appendix/index.md

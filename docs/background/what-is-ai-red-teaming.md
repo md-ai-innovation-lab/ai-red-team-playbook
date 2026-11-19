@@ -1,4 +1,4 @@
-# What Is AI Red Teaming?
+## What Is AI Red Teaming?
 
 AI red teaming is a structured approach to attacking your own AI applications to identify and fix weaknesses. By documenting and assessing the vulnerabilities and risks, a team can improve upon an application’s safety and effectiveness before and after it is deployed.[^2] While AI red teaming is not a certification or absolute guarantee of safety and security, the outputs of red teaming efforts are critical in making changes that harness the benefits of AI applications while placing the safety of users first.
 

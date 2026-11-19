@@ -1,8 +1,4 @@
----
-status: draft
----
-
-# Impact Scoring (CVSS)
+## Impact Scoring (CVSS)
 
 Adapting CVSS-style impact scoring to AI findings.
 

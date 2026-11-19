@@ -1,8 +1,4 @@
----
-status: draft
----
-
-# Vendor Communications
+### Vendor Communications
 
 Working with vendors during an incident.
 

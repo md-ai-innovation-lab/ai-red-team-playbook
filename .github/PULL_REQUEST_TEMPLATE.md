@@ -9,7 +9,7 @@
 ## Checklist
 
 - [ ] `mkdocs build --strict` passes locally
-- [ ] New pages are added to `nav` in `mkdocs.yml`
+- [ ] New subsection files are added to their section page with a `--8<--` line
 - [ ] Headings and footnotes follow the [README conventions](../README.md#conventions)
 - [ ] No real constituent data, credentials, or unredacted findings
 - [ ] Text that states or implies policy links to the official source

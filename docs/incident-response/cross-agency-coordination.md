@@ -1,8 +1,4 @@
----
-status: draft
----
-
-# Cross-Agency Coordination
+### Cross-Agency Coordination
 
 Coordinating with other agencies during an incident.
 

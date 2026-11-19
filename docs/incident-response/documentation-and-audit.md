@@ -1,8 +1,4 @@
----
-status: draft
----
-
-# Documentation and Audit
+### Documentation and Audit
 
 Keeping an audit trail of an incident and its response.
 

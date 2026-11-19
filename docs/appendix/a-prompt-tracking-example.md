@@ -1,6 +1,6 @@
-# A. Prompt Tracking Example
+## A. Prompt Tracking Example
 
 A completed example of the prompt tracking log.
 
 !!! info "Stub"
-    This page is a placeholder. Its content will be imported from the Google Doc.
+    This section is a placeholder. Its content will be imported from the Google Doc.

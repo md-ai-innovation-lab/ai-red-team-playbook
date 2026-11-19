@@ -1,6 +1,6 @@
-# Case Study: A National Chatbot
+## Case Study: A National Chatbot
 
 A worked example of red teaming lessons from a national-scale government chatbot.
 
 !!! info "Stub"
-    This page is a placeholder. Its content will be imported from the Google Doc.
+    This section is a placeholder. Its content will be imported from the Google Doc.

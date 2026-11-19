@@ -1,8 +1,3 @@
----
-hide:
-  - navigation
----
-
 # Executive Summary
 
 --8<-- "disclaimer-not-policy.md"
@@ -16,6 +11,6 @@ you find, and what to do after a system is deployed.
 
 ## Where to start
 
-- New to AI red teaming? Read [What Is AI Red Teaming?](background/what-is-ai-red-teaming.md).
-- Ready to test a system? Go to [Getting Started](getting-started.md).
-- Need a template? See [Appendix B: Templates](appendix/b-templates.md).
+- New to AI red teaming? Read [What Is AI Red Teaming?](background/index.md#what-is-ai-red-teaming).
+- Ready to test a system? Go to [Getting Started](introduction-and-getting-started.md#getting-started).
+- Need a template? See [Appendix B: Templates](appendix/index.md#b-templates).

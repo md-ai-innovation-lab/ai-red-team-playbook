@@ -33,7 +33,7 @@ This repository is maintained internally by the AI Innovation Lab.
 ### Making a change
 
 1. Branch from `main` (`docs/<short-description>` or `fix/<short-description>`).
-2. Edit the page and preview it with `mkdocs serve`.
+2. Edit the subsection file and preview it with `mkdocs serve`.
 3. Run the same checks as CI: `mkdocs build --strict` and `npx markdownlint-cli2 "**/*.md"`.
 4. Open a pull request. After approval, squash-merge. The site redeploys from `main`.
 5. If the change affects the guidance itself, add a line to
@@ -41,23 +41,37 @@ This repository is maintained internally by the AI Innovation Lab.
 
 ### Conventions
 
-- **Pages:** one Markdown file per page. Order and grouping come from `nav` in `mkdocs.yml`,
-  so a new page must be added there or the strict build fails.
-- **Headings:** one `#` heading per page, as the title. Use `##` and `###` below it without
-  skipping levels. Use sentence case.
-- **Footnotes:** name them after the source, not with numbers (`[^md-eo-2024-ai]`), and put
-  the definitions at the bottom of the page that uses them.
+- **Pages and subsections:** each main section is one scrolling page on the site, and each
+  subsection is its own file. A section page (for example `docs/background/index.md`) is just
+  a title and a list of `--8<-- "background/what-is-ai-red-teaming.md"` lines, in order. To
+  add a subsection, create its file and add a `--8<--` line for it to the section page.
+  `nav` in `mkdocs.yml` lists only the section pages.
+- **Excluded files:** subsection files aren't built as pages on their own. They're listed in
+  `exclude_docs` in `mkdocs.yml`. A new folder of subsections needs adding there.
+- **Headings:** a subsection file starts with a `##` title, or `###` for files under
+  `monitoring/`, `incident-response/`, and `decommissioning/`, which sit one level deeper on
+  the Continuous Monitoring page. Go down one level at a time below that. Use sentence case.
+  The sidebar shows `##` and `###` headings.
+- **Links:** link to a subsection by its section page and heading anchor, for example
+  `background/index.md#what-is-ai-red-teaming`, not to the subsection file. The strict build
+  fails on anchors that don't exist.
+- **Footnotes:** put definitions at the bottom of the subsection file that uses them. On the
+  site, all the footnotes for a page are listed together at the bottom of that page, so
+  footnote labels must be unique across every subsection on the page. Numbered footnotes
+  pasted from the Google Doc are fine, because the Doc numbers them across the whole document.
+  Name new footnotes after their source (`[^md-eo-2024-ai]`).
 - **Shared text:** the disclaimer, severity levels, and vulnerability classes live in
   `docs/includes/`. Edit them there, not on the pages that include them.
-- **Stubs and drafts:** delete the `!!! info "Stub"` box when you add content. Unreviewed pages
-  keep `status: draft` and the `!!! warning "Draft"` box until they're approved.
+- **Stubs and drafts:** delete the `!!! info "Stub"` box when you add content. Unreviewed
+  subsections keep the `!!! warning "Draft"` box until they're approved.
 - **Data:** never include real constituent data, credentials, or unredacted findings. Use
   synthetic data.
 
 ## Repository layout
 
-Page order on the site comes from `nav` in `mkdocs.yml`, not from this tree. Update the tree
-when you add, move, or remove a file.
+Page order on the site comes from `nav` in `mkdocs.yml`, and the order of subsections
+within a page from the `--8<--` lines in its section page, not from this tree. Update the tree when
+you add, move, or remove a file.
 
 ```text
 ai-red-team-playbook/
@@ -82,20 +96,23 @@ ai-red-team-playbook/
 │       └── deploy.yml                  # publish to GitHub Pages on push to main
 │
 ├── scripts/
-│   └── split_gdoc.py                   # one-time Google Doc export -> pages splitter
+│   └── split_gdoc.py                   # one-time Google Doc export -> subsection splitter
 │
 └── docs/
-    ├── index.md                        # Executive Summary (home page)
+    ├── index.md                        # page: Executive Summary (home page)
+    ├── introduction-and-getting-started.md  # page: pulls in the two files below
     ├── introduction.md
     ├── getting-started.md              # the three "day one" steps
     │
     ├── background/
+    │   ├── index.md                    # page: pulls in the files below
     │   ├── what-is-ai-red-teaming.md
     │   ├── what-red-teaming-looks-for.md
     │   ├── applies-to-government.md
     │   └── case-study-national-chatbot.md
     │
     ├── maryland/
+    │   ├── index.md                    # page: pulls in the files below
     │   ├── executive-order-alignment.md
     │   ├── categorizing-applications.md
     │   ├── vulnerability-classes.md
@@ -103,6 +120,7 @@ ai-red-team-playbook/
     │   └── sample-prompts.md
     │
     ├── methodology/
+    │   ├── index.md                    # page: pulls in the files below
     │   ├── threat-modelling.md
     │   ├── safeguards.md
     │   ├── synthetic-data.md
@@ -112,6 +130,7 @@ ai-red-team-playbook/
     │   └── role-of-automation.md
     │
     ├── reporting/
+    │   ├── index.md                    # page: pulls in the files below
     │   ├── documenting-findings.md
     │   ├── sensitive-data-in-reports.md
     │   ├── report-components.md
@@ -119,15 +138,18 @@ ai-red-team-playbook/
     │   ├── before-deployment.md
     │   └── remediation.md
     │
-    ├── monitoring/                     # nav group: "Continuous Monitoring"
-    │   ├── index.md
+    ├── continuous-monitoring/
+    │   └── index.md                    # page: pulls in the three folders below
+    │
+    ├── monitoring/                     # on the Continuous Monitoring page
+    │   ├── overview.md
     │   ├── why-ongoing-vigilance.md
     │   ├── pre-vs-post-deployment.md
     │   ├── depth-of-post-deployment-testing.md
     │   └── user-patterns-and-feedback.md
     │
-    ├── incident-response/              # nav group: "Continuous Monitoring"
-    │   ├── index.md
+    ├── incident-response/              # on the Continuous Monitoring page
+    │   ├── overview.md
     │   ├── what-triggers-escalation.md
     │   ├── escalation-protocol.md
     │   ├── confirming-the-fix.md
@@ -136,17 +158,17 @@ ai-red-team-playbook/
     │   ├── cross-agency-coordination.md # draft
     │   └── documentation-and-audit.md  # draft
     │
-    ├── decommissioning/                # nav group: "Continuous Monitoring"
-    │   ├── index.md                    # why/when to decommission
+    ├── decommissioning/                # on the Continuous Monitoring page
+    │   ├── overview.md                 # why/when to decommission
     │   ├── components.md
     │   └── verifying-shutdown.md
     │
-    ├── conclusion.md
-    ├── glossary.md
-    ├── whats-changed.md                # reader-facing list of guidance changes
+    ├── conclusion.md                   # page
+    ├── glossary.md                     # page
+    ├── whats-changed.md                # page: reader-facing list of guidance changes
     │
     ├── appendix/
-    │   ├── index.md
+    │   ├── index.md                    # page: pulls in the files below
     │   ├── a-sample-prompt-cards.md
     │   ├── a-red-teaming-diagram.md
     │   ├── a-threat-model-example.md

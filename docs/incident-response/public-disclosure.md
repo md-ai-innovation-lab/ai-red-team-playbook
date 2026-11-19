@@ -1,8 +1,4 @@
----
-status: draft
----
-
-# Public Disclosure
+### Public Disclosure
 
 When and how to disclose an incident publicly.
 
