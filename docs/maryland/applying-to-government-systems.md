@@ -1,6 +1,9 @@
-## Applying to Government Systems
+## Applying Vulnerability Classes to Common Government Systems
 
-How the vulnerability classes show up in state government systems.
+Since each of the application profiles above has a different use case, they are susceptible to unique sets of challenges. While some of the challenges appear across multiple application types (such as accuracy), they can have different implications for the user. The following table is a non-exhaustive list of challenges that may be identified when red teams assess an AI application’s autonomy, audience, and data:
 
-!!! info "Stub"
-    This section is a placeholder. Its content will be imported from the Google Doc.
+| System Type | Characteristics | Key Challenges |
+| :---- | :---- | :---- |
+| Internal productivity tools | Systems for internal organizational use with the goal of supporting employee workflows  | • **Sensitive data exposure:** an application may retrieve records the person asking isn’t permitted to see.  • **Indirect prompt injections**: Embedded commands in inputs can trigger actions that violate policy. • **Accuracy:** summaries and drafts can omit or invent details that staff don’t catch.  • **Excessive agency**: Systems are able to perform actions that they were not intended to do (e.g. modifying sensitive data in a constituent database) |
+| Systems assisting employees with constituent determinations | Systems used by internal personnel (e.g., caseworkers) that process constituent data to evaluate, summarize, or score constituent determinations | • **Accuracy:** the tool may misread or misapply eligibility rules, especially in edge cases, in ways that affect a staff member’s judgment.  • **Demographic bias:** results may differ for otherwise identical cases that vary by demographic details (e.g., name, language, zip code).  • **Indirect prompt injection:** documents with hidden instructions can change summaries or scores.  |
+| Public-facing conversational systems | Systems that are available to constituents to provide information or assist with accessing government services | • **Prompt injection and jailbreaks:** public users may try to override instructions or ask an application questions outside its intended role.  • **Accuracy:** confident but wrong eligibility rules or deadlines can be read as official commitments.  • **Sensitive data exposure:** users may enter sensitive information the tool was not designed to receive or store, and tools that look up records can leak that data to constituents.  • **Unequal service:** service quality may vary across users from different demographics.  |
