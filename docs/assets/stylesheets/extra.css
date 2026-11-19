@@ -1,5 +1,58 @@
 /* Site-wide tweaks on top of Material. Keep this file small. */
 
+/* Maryland red and gold, from the Maryland Web Design System (designsystem.maryland.gov):
+     red        #e41d3d  secondary          white text on it: 4.6:1
+     vivid red  #b21d38  secondary-vivid    on white: 6.7:1
+     dark red   #822133  secondary-dark     on white: 9.5:1
+     light red  #f2938c  secondary-light    on the dark theme: 7.2:1
+     gold       #e5a000  accent-warm        on white: 2.2:1, so decoration only
+     light gold #ffbe2e  accent-warm-light  on the dark theme: 9.7:1
+   Gold is never used for text on a white background. */
+:root {
+  --md-maryland-gold: #e5a000;
+}
+
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: #e41d3d;          /* header bar */
+  --md-primary-fg-color--light: #f2938c;
+  --md-primary-fg-color--dark: #b21d38;
+  --md-primary-bg-color: #ffffff;          /* header text */
+  --md-primary-bg-color--light: #ffffffb3;
+  --md-typeset-a-color: #b21d38;           /* links */
+}
+
+[data-md-color-accent="custom"] {
+  --md-accent-fg-color: #822133;           /* link hover, focus */
+  --md-accent-fg-color--transparent: #8221331a;
+  --md-accent-bg-color: #ffffff;
+  --md-accent-bg-color--light: #ffffffb3;
+}
+
+[data-md-color-scheme="slate"][data-md-color-primary="custom"] {
+  --md-typeset-a-color: #f2938c;
+}
+
+[data-md-color-scheme="slate"][data-md-color-accent="custom"] {
+  --md-accent-fg-color: #ffbe2e;
+  --md-accent-fg-color--transparent: #ffbe2e1a;
+  --md-accent-bg-color: #1b1b1b;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-maryland-gold: #ffbe2e;
+}
+
+/* Gold stripe under the red header, like the flag's red and gold. */
+.md-header {
+  border-bottom: 0.25rem solid var(--md-maryland-gold);
+}
+
+/* Gold marker beside the section you're reading in the sidebar. */
+.md-nav--integrated .md-nav__link--active {
+  box-shadow: inset 0.2rem 0 0 var(--md-maryland-gold);
+  padding-left: 0.4rem;
+}
+
 /* Page titles (the # heading on each main page): dark text instead of Material's gray. */
 .md-typeset h1 {
   color: var(--md-default-fg-color);

@@ -1,6 +1,9 @@
 ## Introduction
 
-Who this playbook is for, how it is organized, and how to use it.
+AI applications can provide transformative improvements to delivering government services, whether it’s through internal copilots or chatbots that constituents interact with. AI red teaming is an important step to making sure that products are safe to deploy by intentionally attacking AI applications for vulnerabilities, weaknesses, and unintended behaviors before they reach users[^1]. [Maryland's Department of Information Technology AI Innovation Lab](https://doit.maryland.gov/services/ai/Pages/AI-Innovation-Lab.aspx) applies AI red teaming beyond traditional cybersecurity testing to encompass both security threats (e.g. prompt injection, unauthorized access) and sociotechnical safety risks (e.g. demographic bias and citing incorrect policies). This dual-track approach reflects a core principle of public sector accountability, which is maintaining a high level of trust in our technology.
 
-!!! info "Stub"
-    This section is a placeholder. Its content will be imported from the Google Doc.
+This playbook contains procedures that the Maryland AI Innovation Lab uses, which we are making available so government agencies can benefit from a practical, replicable framework for red teaming AI applications across their operational lifecycle. Whether it means starting up an AI pilot or maintaining a production system, this guide offers concrete steps to ensure that AI tools serve constituents and employees safely, equitably, and reliably.
+
+**Note for Maryland agencies:** This playbook is not policy. It was developed and is maintained by the AI Innovation Lab as a way to incorporate AI red teaming in the process of building an AI application. Developers should not approach this document as a burdensome, sequential set of steps that they are mandated to follow to deploy AI applications, but rather an iterative process that can be used to increase confidence in the safety of AI applications and build technical capacity. The Innovation Lab is willing to partner with Maryland agencies to scope out a red-teaming plan through our pilot system, free of cost.
+
+[^1]:  [https\://cset.georgetown.edu/article/what-does-ai-red-teaming-actually-mean/](https://cset.georgetown.edu/article/what-does-ai-red-teaming-actually-mean/)
