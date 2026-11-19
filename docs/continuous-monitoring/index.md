@@ -1,6 +1,6 @@
 # Continuous Monitoring
 
---8<-- "monitoring/overview.md"
+Red teaming is not a one-time event. Active post-deployment red teaming maintains ongoing vigilance against new risks by regularly testing a production-equivalent isolated environment. This section outlines the Innovation Lab’s approach to continuous monitoring and active red-teaming of deployed AI systems.
 
 --8<-- "monitoring/why-ongoing-vigilance.md"
 
@@ -17,14 +17,6 @@
 --8<-- "incident-response/escalation-protocol.md"
 
 --8<-- "incident-response/confirming-the-fix.md"
-
---8<-- "incident-response/public-disclosure.md"
-
---8<-- "incident-response/vendor-communications.md"
-
---8<-- "incident-response/cross-agency-coordination.md"
-
---8<-- "incident-response/documentation-and-audit.md"
 
 --8<-- "decommissioning/overview.md"
 

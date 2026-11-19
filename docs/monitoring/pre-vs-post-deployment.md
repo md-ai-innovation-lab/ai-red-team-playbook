@@ -1,6 +1,18 @@
 ### Pre- vs. Post-Deployment Testing
 
-How testing differs before and after deployment.
+Up until this point, the red teaming discussed in this playbook happens before an application is deployed. However, the Innovation Lab recommends red teaming quarterly, at a minimum, after a system has been deployed to make sure its performance sustains over time.
 
-!!! info "Stub"
-    This section is a placeholder. Its content will be imported from the Google Doc.
+The following table contrasts how testing focus, data inputs, and tooling changes across both phases. To reflect the reality of resource-constrained red teams, the post-deployment column contains two pathways for how to conduct red teaming after an application has gone to production:
+
+* **Ideal:** The gold-standard. This is the pattern that teams can adopt to increase safety and reusability during the red teaming process.  
+* **Constrained:** This is the minimum viable approach to red teaming that teams can use to conduct essential testing without mature infrastructure.
+
+Note: The Innovation Lab does not conduct red teaming directly on a production application. Exploiting vulnerabilities during red teaming can cause disruptions for those trying to access a production application and lead to harm that involves real users and data.
+
+| Dimension | Pre-Deployment | Post-Deployment |
+| :---- | :---- | :---- |
+| Primary objective | Establish safety baselines, test prompt isolation, and identify fundamental reasoning flaws prior to release. | Catch new jailbreaks and test for performance decrease as models, prompts, and retrieval sources change. |
+| Testing environment | Contained sandbox environment where the blast radius is limited and network access is restricted. | **Ideal:** Dedicated isolated environment that mirrors production configuration, with test-only credentials and sanitized data. Attack runs are scheduled and automated.<br><br>**Constrained:** Separate isolated copy of the application configured as close to production as is practical. Attack scripts are run manually from the terminal or through the interface. |
+| Data & user inputs | 100% synthetic constituent profiles, mock cases, and adversarial prompts.  | **Ideal:** Test cases adapted from sampled production logs and user reports, with sensitive details removed per your agency’s existing privacy rules, plus automated multi-turn attack campaigns.<br><br>**Constrained:** A small set of synthetic or sanitized queries modeled on real usage, ideally reviewed by program staff, either run manually or paired with open-source attack sets (e.g., PyRIT, Promptfoo). |
+| Core sociotechnical focus  | • Using synthetic scenarios to test for potential hallucinations or inaccuracies<br>• Measure potential demographic bias across simulated personas | **Ideal:**<br>• Fixed set of policy questions with known answers is automatically run and reviewed by a subject matter expert after relevant updates to the source information<br>• Production traffic is analyzed by demographic segment (language, region, etc.) with staff reviewing any disparities that are flagged<br><br>**Constrained:**<br>• Fixed set of policy questions with known answers is manually run and reviewed by a subject matter expert after relevant updates to the source information<br>• Run a handful of identical queries that vary only by names or demographic details and compare results; review user-reported issues for patterns |
+| Typical outputs & action items | System prompt refactoring and adjusting model hyperparameters / database settings (ex. temperature, similarity thresholds, etc) | **Ideal:** dynamic guardrail updates, automated rollbacks, database re-indexing<br><br>**Constrained:** adding caught edge cases to a local test JSON file, adjusting system prompt and model/database settings |

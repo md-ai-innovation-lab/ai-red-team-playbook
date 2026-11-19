@@ -142,7 +142,6 @@ ai-red-team-playbook/
     │   └── index.md                    # page: pulls in the three folders below
     │
     ├── monitoring/                     # on the Continuous Monitoring page
-    │   ├── overview.md
     │   ├── why-ongoing-vigilance.md
     │   ├── pre-vs-post-deployment.md
     │   ├── depth-of-post-deployment-testing.md
@@ -152,11 +151,7 @@ ai-red-team-playbook/
     │   ├── overview.md
     │   ├── what-triggers-escalation.md
     │   ├── escalation-protocol.md
-    │   ├── confirming-the-fix.md
-    │   ├── public-disclosure.md        # draft
-    │   ├── vendor-communications.md    # draft
-    │   ├── cross-agency-coordination.md # draft
-    │   └── documentation-and-audit.md  # draft
+    │   └── confirming-the-fix.md
     │
     ├── decommissioning/                # on the Continuous Monitoring page
     │   ├── overview.md                 # why/when to decommission
