@@ -129,6 +129,7 @@ nav:
           - decommissioning/verifying-shutdown.md
   - Conclusion: conclusion.md
   - Glossary: glossary.md
+  - What's Changed: whats-changed.md
   - Appendices:
       - appendix/index.md
       - Appendix A:

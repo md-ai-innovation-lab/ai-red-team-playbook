@@ -26,11 +26,33 @@ mkdocs serve
 
 Then open <http://127.0.0.1:8000>.
 
-## Contributing
+## Maintaining the playbook
 
-Found an error, or want to suggest a probe? Open an issue using one of the templates. To
-change the text yourself, see [CONTRIBUTING.md](CONTRIBUTING.md) for the style guide and the
-pull request process.
+This repository is maintained internally by the AI Innovation Lab.
+
+### Making a change
+
+1. Branch from `main` (`docs/<short-description>` or `fix/<short-description>`).
+2. Edit the page and preview it with `mkdocs serve`.
+3. Run the same checks as CI: `mkdocs build --strict` and `npx markdownlint-cli2 "**/*.md"`.
+4. Open a pull request. After approval, squash-merge. The site redeploys from `main`.
+5. If the change affects the guidance itself, add a line to
+   [What's Changed](docs/whats-changed.md) in the same pull request.
+
+### Conventions
+
+- **Pages:** one Markdown file per page. Order and grouping come from `nav` in `mkdocs.yml`,
+  so a new page must be added there or the strict build fails.
+- **Headings:** one `#` heading per page, as the title. Use `##` and `###` below it without
+  skipping levels. Use sentence case.
+- **Footnotes:** name them after the source, not with numbers (`[^md-eo-2024-ai]`), and put
+  the definitions at the bottom of the page that uses them.
+- **Shared text:** the disclaimer, severity levels, and vulnerability classes live in
+  `docs/includes/`. Edit them there, not on the pages that include them.
+- **Stubs and drafts:** delete the `!!! info "Stub"` box when you add content. Unreviewed pages
+  keep `status: draft` and the `!!! warning "Draft"` box until they're approved.
+- **Data:** never include real constituent data, credentials, or unredacted findings. Use
+  synthetic data.
 
 ## Repository layout
 
@@ -40,6 +62,7 @@ pull request process.
 | `docs/` | One Markdown file per page, grouped by section |
 | `docs/includes/` | Snippets reused across pages (disclaimer, severity levels, vulnerability classes) |
 | `docs/templates/` | Downloadable templates (Appendix B) |
+| `docs/whats-changed.md` | Reader-facing list of changes to the guidance |
 | `scripts/split_gdoc.py` | One-time tool that split the original Google Doc into pages |
 | `.github/` | Issue and PR templates, CODEOWNERS, and CI workflows |
 

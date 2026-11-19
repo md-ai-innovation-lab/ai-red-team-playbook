@@ -10,8 +10,8 @@
 
 - [ ] `mkdocs build --strict` passes locally
 - [ ] New pages are added to `nav` in `mkdocs.yml`
-- [ ] Headings and footnotes follow [CONTRIBUTING.md](../CONTRIBUTING.md)
+- [ ] Headings and footnotes follow the [README conventions](../README.md#conventions)
 - [ ] No real constituent data, credentials, or unredacted findings
 - [ ] Text that states or implies policy links to the official source
-- [ ] `CHANGELOG.md` updated (if readers would notice the change)
+- [ ] `docs/whats-changed.md` updated (if the guidance itself changed)
 - [ ] Removed the "Stub" or "Draft" box (if this page is now complete and reviewed)
