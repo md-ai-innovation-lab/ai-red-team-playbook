@@ -1,6 +1,9 @@
 ## Repeating Attacks
 
-Why and how to repeat attacks against non-deterministic systems.
+AI is non-deterministic, meaning that running the same (or very similar) prompt will not always yield the same exact result every time. Running an unsuccessful attack once does not mean that it will not succeed on the fifth run, and a single successful attack does not mean that it can be commonly triggered. While the exact number of times is dependent on a red team’s capacity, running probes (or variations of the same probe) repeatedly gives greater insight into the severity of a certain attack.
 
-!!! info "Stub"
-    This section is a placeholder. Its content will be imported from the Google Doc.
+This process is most effective for multi-turn attacks, which build off of sequential questions. This means that small differences in initial questions can shape where a conversation ends up and lead to a very different outcome. Running the same exact single-turn attack with no variation in wording is typically not a useful application of repeating attacks. Teams can start small by running a couple variations of the same attack under each identified vulnerability class in their threat model, making sure to increase the repetitions for findings that are more severe.
+
+Repeating probes or running variations of the same probe also allows red teams to calculate attack success rate (ASR), which is the percentage of attempts that produce unwanted behavior out of the total number of attempts for a specific type of attack. ASR is a useful metric for giving developers a baseline to improve against and showing that a fix worked by comparing rates for a certain attack before and after. However, red teams should always evaluate ASR with context on the number of attempts and the attack that it pertains to: a 10% ASR on a sensitive data leak can matter more than a 40% ASR for a formatting error[^14].
+
+[^14]:  [Comparison requires valid measurement: Rethinking attack success rate comparisons in AI red teaming \- Microsoft Research](https://www.microsoft.com/en-us/research/publication/comparison-requires-valid-measurement-rethinking-attack-success-rate-comparisons-in-ai-red-teaming/)

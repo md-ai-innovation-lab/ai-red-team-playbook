@@ -6,4 +6,4 @@ This playbook contains procedures that the Maryland AI Innovation Lab uses, whic
 
 **Note for Maryland agencies:** This playbook is not policy. It was developed and is maintained by the AI Innovation Lab as a way to incorporate AI red teaming in the process of building an AI application. Developers should not approach this document as a burdensome, sequential set of steps that they are mandated to follow to deploy AI applications, but rather an iterative process that can be used to increase confidence in the safety of AI applications and build technical capacity. The Innovation Lab is willing to partner with Maryland agencies to scope out a red-teaming plan through our pilot system, free of cost.
 
-[^1]:  [https\://cset.georgetown.edu/article/what-does-ai-red-teaming-actually-mean/](https://cset.georgetown.edu/article/what-does-ai-red-teaming-actually-mean/)
+[^1]:  [https://cset.georgetown.edu/article/what-does-ai-red-teaming-actually-mean/](https://cset.georgetown.edu/article/what-does-ai-red-teaming-actually-mean/)

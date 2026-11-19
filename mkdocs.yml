@@ -101,7 +101,7 @@ nav:
   - Introduction and Getting Started: introduction-and-getting-started.md
   - Background: background/index.md
   - How Red Teaming Applies to Maryland: maryland/index.md
-  - Methodology: methodology/index.md
+  - Methodology and Operations: methodology/index.md
   - Reporting: reporting/index.md
   - Continuous Monitoring: continuous-monitoring/index.md
   - Conclusion: conclusion.md
