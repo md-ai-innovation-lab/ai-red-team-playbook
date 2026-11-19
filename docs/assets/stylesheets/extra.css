@@ -1,10 +1,18 @@
 /* Site-wide tweaks on top of Material. Keep this file small. */
 
-/* Group titles on combined pages (Monitoring, Incident Response, Decommissioning).
-   Add with `## Title { .group-heading }`. */
+/* Page titles (the # heading on each main page): dark text instead of Material's gray. */
+.md-typeset h1 {
+  color: var(--md-default-fg-color);
+  font-weight: 400;
+}
+
+/* Group titles on combined pages (Monitoring, Incident Response, Decommissioning):
+   page-title size in the lighter gray, so they sit between the page title and its
+   subsections. Add with `## Title { .group-heading }`. */
 .md-typeset h2.group-heading {
   font-size: 2em;
-  font-weight: 400;
+  font-weight: 300;
+  color: var(--md-default-fg-color--light);
 }
 
 /* Let wide tables (severity, escalation matrix) scroll instead of squashing. */
