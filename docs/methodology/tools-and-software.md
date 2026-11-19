@@ -4,9 +4,9 @@ Once a red team establishes a threat model, software frameworks help operational
 
 | Tool | Target Vulnerability Classes | Good Starting Point For |
 | :---- | :---- | :---- |
-| PyRIT[^10] | Prompt injection & jailbreak resistance (especially multi-turn); sensitive data exposure  | Running multi-turn attacks, such as gradual escalation, against a chatbot or assistant; human-led testing with tracked findings.  |
-| Garak[^11] | Prompt injection & jailbreak resistance; sensitive data exposure; accuracy  | Running a quick baseline sweep of known weaknesses before deeper, application-specific testing.  |
-| Promptfoo[^12] | Sensitive data exposure; demographic bias; prompt injection & jailbreak resistance  | Running tests that are repeatable whenever a prompt or model changes, including paired demographic prompts.  |
+| PyRIT[^10] | Prompt injection (especially multi-turn); sensitive data exposure  | Running multi-turn attacks, such as gradual escalation, against a chatbot or assistant; human-led testing with tracked findings.  |
+| Garak[^11] | Prompt injection; sensitive data exposure; accuracy  | Running a quick baseline sweep of known weaknesses before deeper, application-specific testing.  |
+| Promptfoo[^12] | Sensitive data exposure; demographic bias; prompt injection  | Running tests that are repeatable whenever a prompt or model changes, including paired demographic prompts.  |
 
 While each tool has its strengths, it is not necessary for a red team to use multiple tools for a given session. Instead, the Innovation Lab recommends that red teams use a framework to create a baseline repository that can be forked and customized for red teaming specific applications. The Innovation Lab has developed an open-source [repository](https://github.com/manaskhatore-md/red-team-starter-pack) that is tailored to government-specific AI applications and can be adapted and contributed to by red teams.
 
