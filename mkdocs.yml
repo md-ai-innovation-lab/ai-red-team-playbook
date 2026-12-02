@@ -2,8 +2,6 @@ site_name: Maryland AI Red Team Playbook
 site_description: A practical guide to red teaming AI systems in Maryland state government.
 site_author: Maryland DoIT AI Innovation Lab
 site_url: https://ai.maryland.gov/ai-red-team-playbook/
-repo_name: manaskhatore-md/ai-red-team-playbook
-repo_url: https://github.com/manaskhatore-md/ai-red-team-playbook
 edit_uri: ""        # no "edit this page" pencil button
 copyright: >-
   Text licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>;

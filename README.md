@@ -47,12 +47,12 @@ This repository is maintained internally by the AI Innovation Lab.
 
 This repository is where all editing and review happens. The public site is built from a
 copy in a separate github.com repository,
-[manaskhatore-md/ai-red-team-playbook](https://github.com/manaskhatore-md/ai-red-team-playbook).
-Only its owner and invited collaborators can push to it, and a ruleset on its `main` branch
+[md-ai-innovation-lab/ai-red-team-playbook](https://github.com/md-ai-innovation-lab/ai-red-team-playbook).
+Only organization members with write access can push to it, and a ruleset on its `main` branch
 should block force pushes and deletion.
 
-- **Public repository:** `https://github.com/manaskhatore-md/ai-red-team-playbook`
-- **Site on GitHub Pages:** <https://manaskhatore-md.github.io/ai-red-team-playbook/>
+- **Public repository:** `https://github.com/md-ai-innovation-lab/ai-red-team-playbook`
+- **Site on GitHub Pages:** <https://md-ai-innovation-lab.github.io/ai-red-team-playbook/>
 - **Official address:** <https://ai.maryland.gov/ai-red-team-playbook/>. The
   `ai.maryland.gov` web server proxies this path to the GitHub Pages site. The Pages
   **Custom domain** setting stays empty, because a custom domain would redirect the
@@ -62,7 +62,14 @@ should block force pushes and deletion.
 One-time setup on your machine:
 
 ```bash
-git remote add public https://github.com/manaskhatore-md/ai-red-team-playbook.git
+git remote add public https://github.com/md-ai-innovation-lab/ai-red-team-playbook.git
+```
+
+If you added the remote before the repository moved to the `md-ai-innovation-lab`
+organization, point it at the new address:
+
+```bash
+git remote set-url public https://github.com/md-ai-innovation-lab/ai-red-team-playbook.git
 ```
 
 After each merge to `main`, push the merged `main` to the public repository:
