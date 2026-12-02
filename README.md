@@ -160,10 +160,10 @@ ai-red-team-playbook/
     │
     ├── conclusion.md                   # page
     ├── glossary.md                     # page
-    ├── whats-changed.md                # page: reader-facing list of guidance changes
+    ├── whats-changed.md                # not published (excluded in mkdocs.yml)
     │
     ├── appendix/
-    │   ├── index.md                    # page: pulls in the files below
+    │   ├── index.md                    # not published (excluded in mkdocs.yml)
     │   ├── a-sample-prompt-cards.md
     │   ├── a-red-teaming-diagram.md
     │   ├── a-threat-model-example.md

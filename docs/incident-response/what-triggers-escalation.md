@@ -8,4 +8,4 @@ Not every flaw should be treated as an incident that would trigger the full esca
 * **Whether the harm can be undone:** a corrected message, a delayed benefit, or a lost deadline.  
 * **How many people may be affected**, and whether any group is affected disproportionately.
 
-A classification system with specific criteria for how incidents should be classified can be useful for assigning a protocol to different levels of severity, with an [example](../appendix/index.md#a-emergency-levels) in Appendix A. When a situation is unclear, it is best to treat the problem as more serious and act immediately. A quick, rough classification is usually more useful than a slow, precise one.
+A classification system with specific criteria for how incidents should be classified can be useful for assigning a protocol to different levels of severity. When a situation is unclear, it is best to treat the problem as more serious and act immediately. A quick, rough classification is usually more useful than a slow, precise one.

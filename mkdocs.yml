@@ -29,8 +29,9 @@ exclude_docs: |
   /monitoring/
   /incident-response/
   /decommissioning/
-  /appendix/*.md
-  !/appendix/index.md
+  # Not published for now; source kept in the repo.
+  /whats-changed.md
+  /appendix/
 
 theme:
   name: material
@@ -106,5 +107,3 @@ nav:
   - Continuous Monitoring: continuous-monitoring/index.md
   - Conclusion: conclusion.md
   - Glossary: glossary.md
-  - What's Changed: whats-changed.md
-  - Appendices: appendix/index.md

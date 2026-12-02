@@ -1,16 +1,12 @@
 # Executive Summary
 
+The Maryland AI Innovation Lab believes governments benefit from building their own AI applications, whether to improve constituent access to services or to reduce employee workload. Owning open-source applications gives agencies full visibility into how automated decisions and actions work. Unlike proprietary vendor platforms, agency-built tools can be adapted as policy mandates evolve, and agencies can verify directly that they stay reliable over time. AI red teaming is how agencies build confidence that these applications work as intended.
+
+AI red teaming is the practice of deliberately attacking an application in a safe test environment to find potential vulnerabilities, such as leaking sensitive information, citing policies that do not exist, or serving some constituents worse than others. This playbook gives agencies a practical, scalable framework covering the full red-teaming lifecycle: threat modeling, testing for core vulnerability classes, assessing and reporting findings, and continuous monitoring through incident response and decommissioning. This framework rests on four principles: test only in an isolated sandbox, prioritize critical findings rather than waiting for a perfect system, pair automation with human judgment, and treat red teaming as continuous, not a one-time compliance check.
+
 --8<-- "disclaimer-not-policy.md"
-
-This playbook gives Maryland state agencies a practical, repeatable approach to red teaming
-the AI systems they build, buy, and operate: what to test, how to test it, how to report what
-you find, and what to do after a system is deployed.
-
-!!! info "Stub"
-    The full executive summary will be imported from the Google Doc.
 
 ## Where to start
 
 - New to AI red teaming? Read [What Is AI Red Teaming?](background/index.md#what-is-ai-red-teaming).
 - Ready to test a system? Go to [Getting Started](introduction-and-getting-started.md#getting-started).
-- Need a template? See [Appendix B: Templates](appendix/index.md#b-templates).
