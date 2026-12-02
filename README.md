@@ -5,7 +5,8 @@ DoIT AI Innovation Lab. It covers what to test, how to test it, how to report fi
 what to do once a system is deployed, from monitoring to incident response to
 decommissioning.
 
-All content changes are made in this repository and published to the GitHub Pages site.
+All content changes are made in this repository. A copy is pushed to a public github.com
+repository, which publishes the site (see [Publishing the site](#publishing-the-site)).
 
 ## This is guidance, not policy
 
@@ -15,7 +16,8 @@ official policy governs.
 
 ## Reading the playbook
 
-Read the published site on GitHub Pages. To preview it locally:
+Read the published site at <https://ai.maryland.gov/ai-red-team-playbook/>. To preview it
+locally:
 
 ```bash
 python -m venv .venv
@@ -35,9 +37,46 @@ This repository is maintained internally by the AI Innovation Lab.
 1. Branch from `main` (`docs/<short-description>` or `fix/<short-description>`).
 2. Edit the subsection file and preview it with `mkdocs serve`.
 3. Run the same checks as CI: `mkdocs build --strict` and `npx markdownlint-cli2 "**/*.md"`.
-4. Open a pull request. After approval, squash-merge. The site redeploys from `main`.
+4. Open a pull request. After approval, squash-merge.
 5. If the change affects the guidance itself, add a line to
    [What's Changed](docs/whats-changed.md) in the same pull request.
+6. Publish the merged change (see below). Merging here does not update the public site on
+   its own.
+
+### Publishing the site
+
+This repository is where all editing and review happens. The public site is built from a
+copy in a separate github.com repository,
+[manaskhatore-md/ai-red-team-playbook](https://github.com/manaskhatore-md/ai-red-team-playbook).
+Only its owner and invited collaborators can push to it, and a ruleset on its `main` branch
+should block force pushes and deletion.
+
+- **Public repository:** `https://github.com/manaskhatore-md/ai-red-team-playbook`
+- **Site on GitHub Pages:** <https://manaskhatore-md.github.io/ai-red-team-playbook/>
+- **Official address:** <https://ai.maryland.gov/ai-red-team-playbook/>. The
+  `ai.maryland.gov` web server proxies this path to the GitHub Pages site. The Pages
+  **Custom domain** setting stays empty, because a custom domain would redirect the
+  `github.io` address and break the proxy. `site_url` in `mkdocs.yml` must match this
+  address.
+
+One-time setup on your machine:
+
+```bash
+git remote add public https://github.com/manaskhatore-md/ai-red-team-playbook.git
+```
+
+After each merge to `main`, push the merged `main` to the public repository:
+
+```bash
+git checkout main
+git pull origin main
+git push public main
+```
+
+The push runs the **Deploy** workflow in the public repository, which builds the site and
+publishes it to GitHub Pages. If no run starts, open **Actions → Deploy → Run workflow** in
+the public repository. Never force-push to `public`. If a push is rejected, pull from
+`origin` first.
 
 ### Conventions
 
@@ -93,7 +132,7 @@ ai-red-team-playbook/
 │   └── workflows/
 │       ├── build.yml                   # mkdocs build --strict + markdownlint
 │       ├── linkcheck.yml               # lychee on PRs and weekly
-│       └── deploy.yml                  # publish to GitHub Pages on push to main
+│       └── deploy.yml                  # publish to GitHub Pages (runs in the public repo)
 │
 ├── scripts/
 │   └── split_gdoc.py                   # one-time Google Doc export -> subsection splitter
