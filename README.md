@@ -60,7 +60,7 @@ This repository is maintained internally by the AI Innovation Lab.
   footnote labels must be unique across every subsection on the page. Numbered footnotes
   pasted from the Google Doc are fine, because the Doc numbers them across the whole document.
   Name new footnotes after their source (`[^md-eo-2024-ai]`).
-- **Shared text:** the disclaimer, severity levels, and vulnerability classes live in
+- **Shared text:** the not-policy disclaimer and vulnerability class list live in
   `docs/includes/`. Edit them there, not on the pages that include them.
 - **Stubs and drafts:** delete the `!!! info "Stub"` box when you add content. Unreviewed
   subsections keep the `!!! warning "Draft"` box until they're approved.
@@ -182,7 +182,6 @@ ai-red-team-playbook/
     │
     ├── includes/                       # snippets reused across pages (not pages)
     │   ├── disclaimer-not-policy.md
-    │   ├── severity-levels.md
     │   └── vulnerability-class-list.md
     │
     ├── assets/
