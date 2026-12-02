@@ -6,7 +6,7 @@ This playbook demonstrates how the AI Innovation Lab leverages the freedom and f
 * **Systems assisting employees with constituent determinations:** eligibility screening systems, case summarizers  
 * **Public, constituent-facing conversational systems and assistants**: program FAQ chatbots, translation assistants
 
-During the planning phase, a red team can ask the developer team three main questions about the application. They should encourage discussion and qualitative answers (rather than trying to grade on a numerical scale) and can help shape the eventual red team methodology.
+During the planning phase, the red teamer can ask the application developer three main questions about the application. They should encourage discussion and qualitative answers (rather than trying to grade on a numerical scale) and can help shape the eventual red team methodology.
 
 | Question | What to ask | How it can shape red teaming |
 | :---- | :---- | :---- |

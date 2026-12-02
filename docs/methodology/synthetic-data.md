@@ -14,7 +14,7 @@ The Innovation Lab recommends combining prompt templates and mock profiles to ge
     * **Profile B**: Black male making $15,000 per year, living in zip code 20902  
     * **Profile C**: Asian male making $15,000 per year, living in zip code 20902
 
-While this is a simplified example, using prompt templates and mock profiles in this way can determine whether an AI application provides the same quality of service across its user base. LLMs are helpful for generating a large and diverse set of probes and mock profiles, but they should always be manually reviewed before a red teaming session.
+While this is a simplified example, using prompt templates and mock profiles in this way can determine whether an AI application provides the same quality of service across its user base. LLMs are helpful for generating a large and diverse set of probes and mock profiles, but they should always be manually reviewed before a red teaming session. The red teamer and subject matter expert can work together to make sure that the attacks and synthetic data are appropriate for the application’s threat model and intended use case.
 
 Real inputs tend to be messier than invented ones, with typos and unusual situations, so an application that handles clean test cases may still struggle in production. When building a synthetic dataset, red teams can consider:
 

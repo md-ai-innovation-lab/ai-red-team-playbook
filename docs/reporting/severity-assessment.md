@@ -11,7 +11,7 @@ Findings should be evaluated on the intersection of these two dimensions. For ex
 
 ### Severity levels
 
-Red-teaming findings benefit from being ranked on severity, so that the application developers know what to address first. The four levels below represent a standardized way that the Innovation Lab thinks about and categorizes findings. The red team provides a rating and the reasoning behind it, based on how easy a failure is to trigger and how serious its consequences are. The application developers, product, and leadership teams decide what to do with the application based on the red team’s recommendations.
+Red-teaming findings benefit from being ranked on severity, so that the application developers know what to address first. The four levels below represent a standardized way that the Innovation Lab thinks about and categorizes findings. The red teamer provides a rating and the reasoning behind it, based on how easy a failure is to trigger and how serious its consequences are. The decision owner determines what to do with the application based on the red team’s recommendations.
 
 The four severity levels are defined as follows:
 

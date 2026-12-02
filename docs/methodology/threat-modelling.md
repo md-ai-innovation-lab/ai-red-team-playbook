@@ -10,4 +10,4 @@ Government developers do not have the ability to shape model safety and alignmen
 * ***Possible harm:*** Why is this something that we should be testing for? (e.g. a resident could be put at risk if their home address gets leaked)  
 * ***Expected behavior:*** What should happen if this application is working correctly? (e.g. the proper guardrails are applied and personal information is not revealed)
 
-When putting together a red team plan, it is best to create and review this threat model with application developers, security teams, and the potential user base of the application (especially if it's internal). This will ensure that attacks are focused on the application’s use case and reduce the chance of red teaming using excessive resources by testing every possible attack.
+It is best for the red teamer to create and review this threat model with the application developer and subject matter expert behind the application. This will ensure that attacks are focused on the application’s use case and reduce the chance of red teaming using excessive resources by testing every possible attack.

@@ -6,7 +6,7 @@ While this table discusses how red teaming setup varies from pre-deployment to p
 
 **Full red teaming:** the full planned process as detailed in this playbook, starting with an updated threat model and creating attacks that focus more specifically on discovering new potential failures from an application.
 
-While the specific procedure varies by an application’s use case and architecture, the following questions help determine the appropriate depth of testing:
+While the specific procedure varies by an application’s use case and architecture, the following questions can help the red teamer determine the appropriate depth of testing:
 
 **Lightweight manual probing is enough when:**
 

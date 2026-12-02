@@ -15,8 +15,8 @@ Automating processes is helpful for building a red team’s capacity to perform 
 Red teams can ask the following questions to assess how automated and human-led processes work together during red team sessions:
 
 * What attacks require specialized knowledge that cannot be easily automated?  
-* Has a person read a random sample of the automated scoring (e.g., produced by LLM-as-a-judge) and agreed with it?  
-* Does the rubric measure what the team actually cares about and what matters for a specific application? Was the rubric created and verified by a person?  
+* Has the red teamer read a random sample of the automated scoring (e.g., produced by LLM-as-a-judge) and agreed with it?
+* Does the rubric measure what the team actually cares about and what matters for a specific application? Was the rubric created and verified by a subject matter expert?
 * How will a problem or vulnerability that a judge model failed to flag be incorporated into a future rubric?
 
 [^15]:  [LLM-as-a-Judge \- Langfuse](https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge)
