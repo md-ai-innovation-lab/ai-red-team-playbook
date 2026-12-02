@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use or adapt this playbook, please cite it as below."
 type: software
-title: "AI Red Team Playbook"
+title: "Maryland AI Red Team Playbook"
 abstract: >-
   A practical guide to red teaming AI systems in Maryland state government.
 authors:

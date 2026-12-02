@@ -1,4 +1,4 @@
-# AI Red Team Playbook
+# Maryland AI Red Team Playbook
 
 A practical guide to red teaming AI systems in Maryland state government, developed by the
 DoIT AI Innovation Lab. It covers what to test, how to test it, how to report findings, and
