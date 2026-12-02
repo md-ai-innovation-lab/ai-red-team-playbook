@@ -11,4 +11,4 @@ AI red teaming is the practice of deliberately attacking an application in a saf
 - New to AI red teaming? Read [What Is AI Red Teaming?](background/index.md#what-is-ai-red-teaming).
 - Ready to test a system? Go to [Getting Started](introduction-and-getting-started.md#getting-started) and check out the [red team starter pack](https://github.com/manaskhatore-md/red-team-starter-pack).
 
-This playbook is designed to be a living resource that is updated according to new AI developments, vulnerabilities, and best practices. If you have feedback or would like to propose a change, please reach out at ai@maryland.gov.
+This playbook is designed to be a living resource that is updated according to new AI developments, vulnerabilities, and best practices. If you have feedback or would like to propose a change, please reach out at [ai@maryland.gov](mailto:ai@maryland.gov).
