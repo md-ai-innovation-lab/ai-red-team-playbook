@@ -16,7 +16,7 @@ official policy governs.
 
 ## Reading the playbook
 
-Read the published site at <https://ai.maryland.gov/ai-red-team-playbook/>. To preview it
+Read the published site at <https://md-ai-innovation-lab.github.io/ai-red-team-playbook/>. To preview it
 locally:
 
 ```bash
