@@ -53,11 +53,6 @@ should block force pushes and deletion.
 
 - **Public repository:** `https://github.com/md-ai-innovation-lab/ai-red-team-playbook`
 - **Site on GitHub Pages:** <https://md-ai-innovation-lab.github.io/ai-red-team-playbook/>
-- **Official address:** <https://ai.maryland.gov/ai-red-team-playbook/>. The
-  `ai.maryland.gov` web server proxies this path to the GitHub Pages site. The Pages
-  **Custom domain** setting stays empty, because a custom domain would redirect the
-  `github.io` address and break the proxy. `site_url` in `mkdocs.yml` must match this
-  address.
 
 One-time setup on your machine:
 

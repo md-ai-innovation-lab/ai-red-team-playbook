@@ -10,11 +10,9 @@ copyright: >-
 # Only the section pages in `nav` are built as pages. Each subsection is its own file,
 # pulled into its section page with --8<--, so those files are excluded here.
 # Snippets and theme overrides also live under docs/ but are not pages.
-# MkDocs drops /templates/ by default; the `!` keeps the downloadable CSVs.
 exclude_docs: |
   includes/
   overrides/
-  !/templates/
   /introduction.md
   /getting-started.md
   /background/*.md
@@ -28,9 +26,6 @@ exclude_docs: |
   /monitoring/
   /incident-response/
   /decommissioning/
-  # Not published for now; source kept in the repo.
-  /whats-changed.md
-  /appendix/
 
 theme:
   name: material
