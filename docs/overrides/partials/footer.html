@@ -1,0 +1,122 @@
+{#- Material's previous/next links, then the MDWDS agency footer and the global
+    statewide footer (required on all Maryland sites: accessibility, privacy, terms). -#}
+<footer class="md-footer">
+  {% if "navigation.footer" in features %}
+    {% if page.previous_page or page.next_page %}
+      {% if page.meta and page.meta.hide %}
+        {% set hidden = "hidden" if "footer" in page.meta.hide %}
+      {% endif %}
+      <nav class="md-footer__inner md-grid" aria-label="{{ lang.t('footer') }}" {{ hidden }}>
+        {% if page.previous_page %}
+          {% set direction = lang.t("footer.previous") %}
+          <a href="{{ page.previous_page.url | url }}" class="md-footer__link md-footer__link--prev" aria-label="{{ direction }}: {{ page.previous_page.title | e }}">
+            <div class="md-footer__button md-icon">
+              {% include ".icons/material/arrow-left.svg" %}
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">{{ direction }}</span>
+              <div class="md-ellipsis">{{ page.previous_page.title }}</div>
+            </div>
+          </a>
+        {% endif %}
+        {% if page.next_page %}
+          {% set direction = lang.t("footer.next") %}
+          <a href="{{ page.next_page.url | url }}" class="md-footer__link md-footer__link--next" aria-label="{{ direction }}: {{ page.next_page.title | e }}">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">{{ direction }}</span>
+              <div class="md-ellipsis">{{ page.next_page.title }}</div>
+            </div>
+            <div class="md-footer__button md-icon">
+              {% include ".icons/material/arrow-right.svg" %}
+            </div>
+          </a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% endif %}
+
+  <div class="mdwds-footer">
+    <div class="mdwds-footer__container">
+      <h2 class="mdwds-sr-only">More from {{ config.site_name }}</h2>
+      <section class="mdwds-footer__section">
+        <a class="mdwds-footer__agency" href="{{ nav.homepage.url | url }}">
+          <img class="mdwds-footer__agency-logo" src="https://cdn.maryland.gov/mdwds/0.51.2/img/md_wordmark_vertical_inverted.svg" alt="">
+          <span class="mdwds-footer__agency-name">{{ config.site_name }}</span>
+        </a>
+        <hr class="mdwds-footer__divider" aria-hidden="true">
+        <div class="mdwds-footer__group">
+          <h3 class="mdwds-footer__heading">Contact us</h3>
+          <ul class="mdwds-footer__list">
+            <li>100 Community Place<br>Crownsville, MD 21032</li>
+            <li>An official website of the <a href="https://doit.maryland.gov">Maryland Department of Information Technology</a>.</li>
+            <li>Email: <a href="mailto:ai@maryland.gov">ai@maryland.gov</a></li>
+            <li>Main: <a href="tel:410-697-9700">410-697-9700</a></li>
+            <li><a href="tel:711">Maryland Relay: 7-1-1</a></li>
+          </ul>
+        </div>
+        <hr class="mdwds-footer__divider" aria-hidden="true">
+      </section>
+
+      <div class="mdwds-footer__section" role="region" aria-labelledby="global-footer-title">
+        <h2 class="mdwds-footer__title" id="global-footer-title">Explore Maryland.gov</h2>
+        <div class="mdwds-footer__columns">
+          <nav class="mdwds-footer__group" aria-labelledby="gf-services">
+            <h3 class="mdwds-footer__heading" id="gf-services">Top Benefits and Services</h3>
+            <ul class="mdwds-footer__list">
+              <li><a href="https://www.maryland.gov/services/driving-and-transportation/drivers-and-motor-vehicles">Drivers and Motor Vehicles</a></li>
+              <li><a href="https://dhs.maryland.gov/supplemental-nutrition-assistance-program/">Food Assistance and SNAP</a></li>
+              <li><a href="https://www.maryland.gov/benefits/unemployment">Unemployment</a></li>
+              <li><a href="https://www.maryland.gov/services/taxes">Taxes</a></li>
+              <li><a href="https://elections.maryland.gov/voter_registration/index.html">Register to Vote</a></li>
+              <li><a href="https://www.visitmaryland.org/">Visit Maryland</a></li>
+              <li><a href="https://www.maryland.gov/benefits">More Maryland Benefits</a></li>
+              <li><a href="https://www.maryland.gov/services">More Maryland Services</a></li>
+            </ul>
+          </nav>
+          <nav class="mdwds-footer__group" aria-labelledby="gf-government">
+            <h3 class="mdwds-footer__heading" id="gf-government">Your Government</h3>
+            <ul class="mdwds-footer__list">
+              <li><a href="https://governor.maryland.gov/Pages/home.aspx">Governor Wes Moore</a></li>
+              <li><a href="https://governor.maryland.gov/leadership/cabinet/Pages/default.aspx">Maryland Cabinet Agencies</a></li>
+              <li><a href="https://www.maryland.gov/your-government/state-agencies-and-departments">All State Agencies</a></li>
+              <li><a href="https://www.doit.state.md.us/phonebook/">State Employee Directory</a></li>
+              <li><a href="https://www.maryland.gov/business-and-work/state-employees">For State Employees</a></li>
+              <li><a href="https://www.maryland.gov/business-and-work/job-and-career-support">Maryland State Jobs</a></li>
+              <li><a href="https://ola.maryland.gov/fraud/ola-fraud-hotline/">Report State Government Fraud</a></li>
+            </ul>
+          </nav>
+          <nav class="mdwds-footer__group" aria-labelledby="gf-policies">
+            <h3 class="mdwds-footer__heading" id="gf-policies">Policies</h3>
+            <ul class="mdwds-footer__list">
+              <li><a href="https://www.maryland.gov/accessibility-policy">Statewide Accessibility Policy</a></li>
+              <li><a href="https://www.maryland.gov/privacy-and-security-policy">Privacy and Security Policy</a></li>
+              <li><a href="https://www.maryland.gov/terms-use">Terms of Use</a></li>
+            </ul>
+          </nav>
+          <nav class="mdwds-footer__group" aria-labelledby="gf-connected">
+            <h3 class="mdwds-footer__heading" id="gf-connected">Stay Connected</h3>
+            <ul class="mdwds-footer__list">
+              <li><a href="tel:711">Maryland Relay: 7-1-1</a></li>
+              <li><a href="https://news.maryland.gov/">Maryland News</a></li>
+              <li><a href="https://mdready.maryland.gov/be-informed/Pages/sign-up-for-alerts.aspx">Emergency Alerts</a></li>
+              <li><a href="https://chart.maryland.gov/Incidents/GetIncidents">Travel Alerts</a></li>
+              <li><a href="https://doit.maryland.gov/cybersecurityincident/">Report a Cybersecurity Incident</a></li>
+              <li><a href="https://gocpp.maryland.gov/victim-services/human-trafficking/">Report Human Trafficking</a></li>
+              <li><a href="https://response.maryland.gov/bridge">Key Bridge Updates</a></li>
+            </ul>
+          </nav>
+        </div>
+        <hr class="mdwds-footer__divider" aria-hidden="true">
+        <div class="mdwds-footer__branding">
+          <a href="https://maryland.gov">
+            <img class="mdwds-footer__logo" src="https://cdn.maryland.gov/mdwds/0.51.2/img/md_wordmark_horizontal_inverted.svg" alt="Maryland.gov home">
+          </a>
+          <div class="mdwds-footer__copyright">
+            <p>&copy; {{ build_date_utc.strftime('%Y') }} State of Maryland. All rights reserved.</p>
+            {% if config.copyright %}<p>{{ config.copyright }}</p>{% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

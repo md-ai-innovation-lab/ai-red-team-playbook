@@ -231,7 +231,7 @@ ai-red-team-playbook/
     │   └── stylesheets/
     │       └── extra.css
     │
-    └── overrides/                      # theme overrides (empty for now)
+    └── overrides/partials/             # Maryland Web Design System footer and wordmark
 ```
 
 ## License

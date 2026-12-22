@@ -1,62 +1,108 @@
-/* Site-wide tweaks on top of Material. Keep this file small. */
+/* Maryland Web Design System (MDWDS) look on top of Material.
+   Tokens are MDWDS 0.51.2 (https://designsystem.maryland.gov); fonts and wordmarks load
+   from cdn.maryland.gov, the same files digital.maryland.gov uses.
 
-/* Maryland red and gold, from the Maryland Web Design System (designsystem.maryland.gov):
-     red        #e41d3d  secondary          white text on it: 4.6:1
-     vivid red  #b21d38  secondary-vivid    on white: 6.7:1
-     dark red   #822133  secondary-dark     on white: 9.5:1
-     light red  #f2938c  secondary-light    on the dark theme: 7.2:1
-     gold       #e5a000  accent-warm        on white: 2.2:1, so decoration only
-     light gold #ffbe2e  accent-warm-light  on the dark theme: 9.7:1
-   Gold is never used for text on a white background. */
+     base-darkest     #1b1b1b  body text, footer background
+     primary          #005ea2  links                         on white: 7.1:1
+     primary-dark     #1a4480  link hover, focus
+     primary-light    #73b3e7  links on the dark theme
+     secondary        #e41d3d  Maryland red (decoration)
+     accent-warm      #e5a000  Maryland gold (decoration only, 2.2:1 on white)
+     accent-warm-light #ffbe2e gold on the dark theme */
+
+/* ---------- Fonts ---------- */
+@font-face { font-family: "Source Sans Pro Web"; font-style: normal; font-weight: 300; font-display: swap;
+  src: url(https://cdn.maryland.gov/mdwds/0.51.2/fonts/source-sans-pro/sourcesanspro-light-webfont.woff2) format("woff2"); }
+@font-face { font-family: "Source Sans Pro Web"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(https://cdn.maryland.gov/mdwds/0.51.2/fonts/source-sans-pro/sourcesanspro-regular-webfont.woff2) format("woff2"); }
+@font-face { font-family: "Source Sans Pro Web"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url(https://cdn.maryland.gov/mdwds/0.51.2/fonts/source-sans-pro/sourcesanspro-italic-webfont.woff2) format("woff2"); }
+@font-face { font-family: "Source Sans Pro Web"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url(https://cdn.maryland.gov/mdwds/0.51.2/fonts/source-sans-pro/sourcesanspro-semibold-webfont.woff2) format("woff2"); }
+@font-face { font-family: "Source Sans Pro Web"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url(https://cdn.maryland.gov/mdwds/0.51.2/fonts/source-sans-pro/sourcesanspro-bold-webfont.woff2) format("woff2"); }
+@font-face { font-family: "Merriweather Web"; font-style: normal; font-weight: 300; font-display: swap;
+  src: url(https://cdn.maryland.gov/mdwds/0.51.2/fonts/merriweather-v3.2/merriweather-300.woff2) format("woff2"); }
+@font-face { font-family: "Merriweather Web"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url(https://cdn.maryland.gov/mdwds/0.51.2/fonts/merriweather-v3.2/merriweather-700.woff2) format("woff2"); }
+@font-face { font-family: "Roboto Mono Web"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(https://cdn.maryland.gov/mdwds/0.51.2/fonts/roboto-mono/roboto-mono-v5-latin-regular.woff2) format("woff2"); }
+
 :root {
-  --md-maryland-gold: #e5a000;
+  --md-text-font: "Source Sans Pro Web";
+  --md-code-font: "Roboto Mono Web";
+  --mdwds-heading-font: "Merriweather Web", Georgia, Cambria, "Times New Roman", Times, serif;
+  --mdwds-gold: #e5a000;
 }
 
+/* ---------- Colors ---------- */
+/* Light theme: white header with dark text, as on digital.maryland.gov. */
 [data-md-color-primary="custom"] {
-  --md-primary-fg-color: #e41d3d;          /* header bar */
-  --md-primary-fg-color--light: #f2938c;
-  --md-primary-fg-color--dark: #b21d38;
-  --md-primary-bg-color: #ffffff;          /* header text */
-  --md-primary-bg-color--light: #ffffffb3;
-  --md-typeset-a-color: #b21d38;           /* links */
+  --md-primary-fg-color: #ffffff;
+  --md-primary-fg-color--light: #f0f0f0;
+  --md-primary-fg-color--dark: #dfe1e2;
+  --md-primary-bg-color: #1b1b1b;
+  --md-primary-bg-color--light: #565c65;
+  --md-typeset-a-color: #005ea2;
 }
 
 [data-md-color-accent="custom"] {
-  --md-accent-fg-color: #822133;           /* link hover, focus */
-  --md-accent-fg-color--transparent: #8221331a;
+  --md-accent-fg-color: #1a4480;
+  --md-accent-fg-color--transparent: #1a44801a;
   --md-accent-bg-color: #ffffff;
   --md-accent-bg-color--light: #ffffffb3;
 }
 
+[data-md-color-scheme="default"] {
+  --md-default-fg-color: #1b1b1b;
+  --md-typeset-color: #1b1b1b;
+}
+
+/* Dark theme (not part of MDWDS; kept for readers who prefer it). */
 [data-md-color-scheme="slate"][data-md-color-primary="custom"] {
-  --md-typeset-a-color: #f2938c;
+  --md-primary-fg-color: #1b1b1b;
+  --md-primary-fg-color--light: #3d4551;
+  --md-primary-fg-color--dark: #000000;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: #dfe1e2;
+  --md-typeset-a-color: #73b3e7;
 }
 
 [data-md-color-scheme="slate"][data-md-color-accent="custom"] {
-  --md-accent-fg-color: #ffbe2e;
-  --md-accent-fg-color--transparent: #ffbe2e1a;
+  --md-accent-fg-color: #d9e8f6;
+  --md-accent-fg-color--transparent: #73b3e71a;
   --md-accent-bg-color: #1b1b1b;
 }
 
 [data-md-color-scheme="slate"] {
-  --md-maryland-gold: #ffbe2e;
+  --mdwds-gold: #ffbe2e;
 }
 
-/* Gold stripe under the red header, like the flag's red and gold. */
-.md-header {
-  border-bottom: 0.25rem solid var(--md-maryland-gold);
-}
-
-/* Gold marker beside the section you're reading in the sidebar. */
-.md-nav--integrated .md-nav__link--active {
-  box-shadow: inset 0.2rem 0 0 var(--md-maryland-gold);
-  padding-left: 0.4rem;
-}
-
-/* Page titles (the # heading on each main page): dark text instead of Material's gray. */
-.md-typeset h1 {
+/* ---------- Typography ---------- */
+/* MDWDS headings: Merriweather light for h1-h3, Source Sans semibold below that. */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  font-family: var(--mdwds-heading-font);
+  font-weight: 300;
+  letter-spacing: 0.025em;
   color: var(--md-default-fg-color);
-  font-weight: 400;
+}
+
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+  font-weight: 600;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.md-typeset a.headerlink {
+  text-decoration: none;
 }
 
 /* Group titles on combined pages (Monitoring, Incident Response, Decommissioning):
@@ -64,10 +110,219 @@
    subsections. Add with `## Title { .group-heading }`. */
 .md-typeset h2.group-heading {
   font-size: 2em;
-  font-weight: 300;
   color: var(--md-default-fg-color--light);
 }
 
+/* Visible to screen readers only. */
+.mdwds-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Header ---------- */
+.md-header {
+  border-bottom: 1px solid #dfe1e2;
+  box-shadow: none;
+}
+
+[data-md-color-scheme="slate"] .md-header {
+  border-bottom-color: #3d4551;
+}
+
+/* The header is taller than Material's 2.4rem to fit the wordmark, so the sticky
+   sidebar and in-page jumps (sidebar links, #anchors) are offset to clear it. */
+:root {
+  --mdwds-header-height: 3rem;
+}
+
+.md-header__inner {
+  height: var(--mdwds-header-height);
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-sidebar {
+    top: var(--mdwds-header-height);
+  }
+}
+
+.md-typeset :target {
+  --md-scroll-margin: calc(var(--mdwds-header-height) + 1.2rem);
+}
+
+.md-header__button.md-logo {
+  margin: 0 0.4rem;
+  padding: 0.2rem;
+}
+
+.md-header__button.md-logo img {
+  height: 2.2rem;
+  width: auto;
+}
+
+.md-header__title {
+  font-weight: 600;
+}
+
+/* Only one wordmark at a time; this has to outrank Material's logo `display: block`. */
+[data-md-color-scheme="slate"] .md-logo img.mdwds-logo--light,
+[data-md-color-scheme="default"] .md-logo img.mdwds-logo--dark {
+  display: none;
+}
+
+/* Search box on the white header. */
+[data-md-color-scheme="default"] .md-search__input {
+  background-color: #f0f0f0;
+  color: #1b1b1b;
+}
+
+[data-md-color-scheme="default"] .md-search__input::placeholder,
+[data-md-color-scheme="default"] .md-search__input + .md-search__icon {
+  color: #565c65;
+}
+
+/* ---------- Sidebar ---------- */
+/* Gold marker beside the section you're reading in the sidebar. */
+.md-nav--integrated .md-nav__link--active {
+  box-shadow: inset 0.2rem 0 0 var(--mdwds-gold);
+  padding-left: 0.4rem;
+}
+
+/* ---------- Footer ---------- */
+.md-footer {
+  background-color: #1b1b1b;
+  color: #ffffff;
+}
+
+.mdwds-footer {
+  border-top: 1px solid #3d4551;
+}
+
+.mdwds-footer__container {
+  max-width: 61rem;
+  margin: 0 auto;
+  padding: 0 0.8rem;
+}
+
+.mdwds-footer a {
+  color: #dfe1e2;
+  text-decoration: none;
+}
+
+.mdwds-footer a:hover {
+  text-decoration: underline;
+}
+
+.mdwds-footer a:focus-visible {
+  outline: 0.2rem solid #ffffff;
+  outline-offset: 0;
+}
+
+.mdwds-footer__section {
+  padding-top: 2rem;
+}
+
+.mdwds-footer__section:last-of-type {
+  padding-bottom: 2rem;
+}
+
+.mdwds-footer__agency {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.mdwds-footer__agency-logo {
+  height: 2.9rem;
+  width: auto;
+}
+
+.mdwds-footer__agency-name,
+.mdwds-footer__title {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.1;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.mdwds-footer a.mdwds-footer__agency .mdwds-footer__agency-name {
+  color: #ffffff;
+}
+
+.mdwds-footer__divider {
+  height: 1px;
+  margin: 1.6rem 0;
+  border: none;
+  background-color: #3d4551;
+}
+
+.mdwds-footer__heading {
+  margin: 0 0 0.9rem;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.mdwds-footer__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.mdwds-footer__list li {
+  margin: 0.6rem 0;
+}
+
+.mdwds-footer__columns {
+  margin-top: 2rem;
+  column-gap: 1.6rem;
+}
+
+.mdwds-footer__columns .mdwds-footer__group {
+  break-inside: avoid;
+  margin-bottom: 2rem;
+}
+
+@media screen and (min-width: 40em) {
+  .mdwds-footer__columns { column-count: 2; }
+}
+
+@media screen and (min-width: 64em) {
+  .mdwds-footer__columns { column-count: 4; }
+  .mdwds-footer__section > .mdwds-footer__group { max-width: 25%; }
+}
+
+.mdwds-footer__branding {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.mdwds-footer__logo {
+  display: block;
+  height: 1.8rem;
+  width: auto;
+}
+
+.mdwds-footer__copyright {
+  font-size: 0.8rem;
+  color: #dfe1e2;
+}
+
+.mdwds-footer__copyright p {
+  margin: 0.2rem 0;
+}
+
+/* ---------- Tables ---------- */
 /* Let wide tables (severity, escalation matrix) scroll instead of squashing. */
 .md-typeset table:not([class]) {
   display: table;
